@@ -1,0 +1,244 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- PACOTES ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[top=2cm, bottom=3cm, left=2cm, right=2cm]{geometry}
+\usepackage{parskip}   % Espaçamento entre parágrafos
+\usepackage{fancyhdr}  % Rodapé personalizado
+\usepackage{hyperref}  % Links
+\usepackage{datetime}  % Data automática
+\usepackage{enumitem}  % Listas personalizadas
+\usepackage{longtable} % Tabelas longas
+\usepackage{amssymb}   % Símbolos matemáticos
+
+% --- CONFIGURAÇÕES DE LINKS ---
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black}
+
+% ==============================================================================
+% ÁREA DE CONFIGURAÇÃO E EDIÇÃO RÁPIDA (PREENCHA AQUI)
+% ==============================================================================
+
+% 1. DADOS DO MÉDICO
+\newcommand{\medico}{Dr. Guilherme Ribeiro Camara}
+\newcommand{\crm}{CRM-MG 32415}
+
+% 2. DADOS DO PACIENTE
+\newcommand{\nomePaciente}{Adriana Luiz Chaves Vale}
+\newcommand{\idadePaciente}{49 anos}
+\newcommand{\sexoPaciente}{Feminino}
+\newcommand{\motivo}{blefaroplastia oftamológica}
+
+% 3. CLASSIFICAÇÕES DE RISCO (Edite conforme avaliação)
+
+% --- Classificação ASA ---
+\newcommand{\asaClass}{I}  % Ex: I, II, III, IV
+\newcommand{\asaDesc}{Sem doenças conhecidas, já realizou histectromia.}
+
+% --- Índice de Goldman ---
+\newcommand{\goldmanClass}{I} % Ex: I, II, III, IV
+\newcommand{\goldmanDesc}{Baixo Risco (< 1\% de complicações)}
+
+% --- Índice de Lee (Revisado) ---
+\newcommand{\leeClass}{I} % Ex: I, II, III, IV
+\newcommand{\leeDesc}{Risco Muito Baixo (0,4\%)}
+
+% ==============================================================================
+% FIM DA ÁREA DE EDIÇÃO
+% ==============================================================================
+
+% --- RODAPÉ PERSONALIZADO ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[C]{
+    \footnotesize
+    \textbf{\medico} \\
+    R. Osvaldo Cruz, 200 - Cidade Nobre, Ipatinga - MG, 35162-396 \\
+    Telefone: (31) 3826-1808 \ \textbullet \ \ \href{https://vivocomsaude.com.br/}{vivocomsaude.com.br}
+}
+
+\begin{document}
+
+% ==================================================================
+% PÁGINA 1: LAUDO DE RISCO CIRÚRGICO
+% ==================================================================
+
+% Cabeçalho
+\begin{center}
+    \textbf{\Large \medico} \\
+    \large \crm \\
+    \vspace{0.1cm}
+    \rule{\textwidth}{0.5pt} 
+\end{center}
+
+\vspace{0.5cm}
+
+% Título
+\begin{center}
+    \textbf{\Large LAUDO DE RISCO CIRÚRGICO}
+\end{center}
+
+\vspace{0.5cm}
+
+% Identificação
+Paciente \textbf{\nomePaciente}, idade \textbf{\idadePaciente}, sexo \textbf{\sexoPaciente}, realizou avaliação médica para risco cirúrgico de \textbf{\motivo}.
+
+\vspace{0.3cm}
+
+% Anamnese e Exame Físico
+O paciente encontra-se lúcido, orientado e hemodinamicamente estável. Nega sintomas cardiovasculares recentes, como dor torácica típica, dispneia aos esforços habituais ou episódios de síncope.
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Exame Físico:} Ausculta cardíaca com ritmo regular em 2 tempos, bulhas normofonéticas, sem sopros. Ausculta pulmonar com murmúrio vesicular fisiológico, sem ruídos adventícios. PA: 130x80 mmHg. FC: 68 bpm.
+    \item \textbf{Exames Complementares:} Eletrocardiograma (05/01/2026) evidencia ritmo sinusal, sem alterações isquêmicas agudas ou bloqueios significativos.
+\end{itemize}
+
+\vspace{0.3cm}
+
+% Conclusão (Usa as variáveis definidas no início)
+\textbf{\large Conclusão} \\
+Não há contraindicações clínicas absolutas para a realização do procedimento proposto.
+
+\begin{center}
+\fbox{
+    \begin{minipage}{0.95\textwidth}
+        \vspace{0.2cm}
+        \centering
+        \textbf{ESTRATIFICAÇÃO DE RISCO CONCLUÍDA} \\
+        \vspace{0.3cm}
+        \begin{tabular}{rl}
+            \textbf{ASA:} & Classe \textbf{\asaClass} -- \textit{\asaDesc} \\ [0.2cm]
+            \textbf{Goldman:} & Classe \textbf{\goldmanClass} -- \textit{\goldmanDesc} \\ [0.2cm]
+            \textbf{Lee:} & Classe \textbf{\leeClass} -- \textit{\leeDesc}
+        \end{tabular}
+        \vspace{0.2cm}
+    \end{minipage}
+}
+\end{center}
+
+\vspace{1.5cm}
+
+% Assinatura
+\begin{center}
+    Ipatinga, \today \\
+    \vspace{1.5cm}
+ 
+    \textbf{\medico} \\
+    \crm
+\end{center}
+
+% Quebra de página para os anexos
+\newpage
+
+% ==================================================================
+% PÁGINA 2 E 3: ANEXO - CRITÉRIOS DE AVALIAÇÃO (REFERÊNCIA)
+% ==================================================================
+
+\begin{center}
+    \textbf{\large ANEXO: CRITÉRIOS COMPLETOS DE ESTRATIFICAÇÃO}
+\end{center}
+
+\vspace{0.5cm}
+
+% --- CLASSIFICAÇÃO ASA ---
+\section*{1. Classificação do Estado Físico (ASA)}
+\begin{description}[style=multiline, leftmargin=2.5cm, font=\bfseries]
+    \item[ASA I] Paciente saudável normal.
+    \item[ASA II] Paciente com doença sistêmica leve.
+    \item[ASA III] Paciente com doença sistêmica grave.
+    \item[ASA IV] Paciente com doença sistêmica grave que é constante ameaça à vida.
+    \item[ASA V] Paciente moribundo que não se espera sobreviver sem a cirurgia.
+    \item[ASA VI] Morte cerebral declarada (doação de órgãos).
+\end{description}
+
+\vspace{0.5cm}
+
+% --- ÍNDICE DE LEE ---
+\section*{2. Índice de Risco Cardíaco Revisado (Índice de Lee)}
+\textbf{Fatores de Risco (1 ponto cada):}
+\begin{enumerate}[label=\alph*)]
+    \item Cirurgia de alto risco (intraperitoneal, intratorácica ou vascular suprainguinal);
+    \item Doença isquêmica do coração;
+    \item Insuficiência Cardíaca Congestiva;
+    \item Doença Cerebrovascular (AVC/AIT);
+    \item Diabetes Mellitus insulino-dependente;
+    \item Creatinina pré-operatória > 2.0 mg/dL.
+\end{enumerate}
+
+\begin{table}[h]
+    \centering
+    \small
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Classe} & \textbf{Pontuação} & \textbf{Risco de Complicações} \\
+        \hline
+        I   & 0 pontos          & 0,4\% (Muito Baixo) \\
+        \hline
+        II  & 1 ponto           & 0,9\% (Baixo) \\
+        \hline
+        III & 2 pontos          & 6,6\% (Moderado) \\
+        \hline
+        IV  & $\geq$ 3 pontos   & $\geq$ 11\% (Alto) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+
+% --- ÍNDICE DE GOLDMAN ---
+\section*{3. Índice de Risco Cardíaco de Goldman (Original)}
+
+\begin{longtable}{|p{0.75\textwidth}|c|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{CRITÉRIOS DE PONTUAÇÃO}} \\
+    \hline
+    \textbf{História} & \textbf{Pts} \\
+    \hline
+    Idade > 70 anos & 5 \\
+    IAM nos últimos 6 meses & 10 \\
+    \hline
+    \textbf{Exame Físico} & \\
+    \hline
+    B3 ou turgência jugular & 11 \\
+    Estenose Aórtica importante & 3 \\
+    \hline
+    \textbf{Eletrocardiograma (ECG)} & \\
+    \hline
+    Ritmo não sinusal ou extrassístoles atriais & 7 \\
+    > 5 Extrassístoles Ventriculares (PVCs)/min & 7 \\
+    \hline
+    \textbf{Estado Geral} & 3 \\
+    \multicolumn{2}{|p{0.9\textwidth}|}{\small (PO2 < 60; PCO2 > 50; K < 3.0; HCO3 < 20; Ureia > 50; Cr > 3.0; hepatopatia; acamado)} \\
+    \hline
+    \textbf{Cirurgia} & \\
+    \hline
+    Cirurgia de emergência & 4 \\
+    Cirurgia Intraperitoneal, Intratorácica ou Aórtica & 3 \\
+    \hline
+    \multicolumn{1}{|r|}{\textbf{TOTAL MÁXIMO}} & \textbf{53} \\
+    \hline
+\end{longtable}
+
+\begin{table}[h]
+    \centering
+    \small
+    \textbf{Classificação de Risco (Goldman)} \\
+    \vspace{0.1cm}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Classe} & \textbf{Pontos} & \textbf{Complicações} & \textbf{Óbito} \\
+        \hline
+        I & 0 -- 5 & 0,7\% & 0,2\% \\
+        \hline
+        II & 6 -- 12 & 5\% & 2\% \\
+        \hline
+        III & 13 -- 25 & 11\% & 2\% \\
+        \hline
+        IV & > 25 & 22\% & 56\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\end{document}

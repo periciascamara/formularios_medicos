@@ -1,0 +1,96 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- PACOTES ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[top=3cm, bottom=3cm, left=3cm, right=3cm]{geometry}
+\usepackage{fancyhdr}       % Cabeçalho e Rodapé
+\usepackage{advdate}        % PACOTE MÁGICO: Calcula as datas
+\usepackage{graphicx}       % Para logos (opcional)
+\usepackage{setspace}       % Espaçamento entre linhas
+
+% ==============================================================================
+% ÁREA DE PREENCHIMENTO (EDITE APENAS AQUI)
+% ==============================================================================
+
+% 1. DADOS DO PACIENTE E ATESTADO
+\newcommand{\nomePaciente}{MARIA DA SILVA SOUZA}
+\newcommand{\rgPaciente}{MG-12.345.678}
+\newcommand{\diasAfastamento}{5} % Digite apenas o número (ex: 3, 5, 14)
+\newcommand{\cidCode}{J00}       % Código CID-10
+
+% 2. DEFINIÇÃO DA DATA DE EMISSÃO (INÍCIO DO ATESTADO)
+% Importante: O formato deve ser {dia}{mês}{ano} separado por chaves
+\newcommand{\configurarData}{
+    \SetDate[20/12/2025] % <--- EDITE AQUI: Data do atendimento
+}
+
+% ==============================================================================
+% FIM DA ÁREA DE EDIÇÃO
+% ==============================================================================
+
+% --- CONFIGURAÇÃO DE CABEÇALHO E RODAPÉ ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Cabeçalho
+\fancyhead[C]{
+    \textbf{\Large Dr. Guilherme Ribeiro Camara} \\
+    \small CRM-MG 32415 \\
+    \vspace{0.1cm}
+    \rule{0.8\textwidth}{0.5pt}
+}
+
+% Rodapé
+\fancyfoot[C]{
+    \footnotesize
+    \textbf{Consultório Médico} \\
+    R. Osvaldo Cruz, 200 - Cidade Nobre, Ipatinga - MG, 35162-396 \\
+    Telefone: (31) 3826-1808 \ \textbullet \ \ vivocomsaude.com.br
+}
+
+\begin{document}
+
+% Aplica a data configurada pelo usuário
+\configurarData
+
+\vspace*{2cm}
+
+\begin{center}
+    \textbf{\huge ATESTADO MÉDICO}
+\end{center}
+
+\vspace*{2cm}
+
+% --- CORPO DO TEXTO ---
+\onehalfspacing
+\large
+
+Atesto para os devidos fins que o(a) Sr(a). \textbf{\nomePaciente}, portador(a) do RG \textbf{\rgPaciente}, foi atendido(a) nesta data e necessita de \textbf{\diasAfastamento} (\textit{dias}) de afastamento de suas atividades laborais para tratamento de saúde.
+
+\vspace{0.5cm}
+
+\textbf{Período do afastamento:} \\
+De: \textbf{\today} \ a \ \textbf{\AdvanceDate[\diasAfastamento]\today}.
+
+\vspace{0.5cm}
+
+\textbf{CID-10:} \cidCode
+
+O paciente autorizou o registro do cid10 do seu atendimento nesta data. 
+\vspace{3cm}
+
+\begin{center}
+    Ipatinga - MG, \today.
+    
+    \vspace{2.0cm}
+    
+    _______________________________________________ \\
+    \textbf{Dr. Guilherme Ribeiro Camara} \\
+    CRM-MG 32415
+\end{center}
+
+\end{document}
